@@ -14,22 +14,33 @@ while True:
     print("5. Thoát chương trình                          ")
     print("===============================================")
 
-    choice = input("Mời bạn chọn chức năng (1-5): ").strip()
+    # INPUT: Người dùng nhập lựa chọn menu
+    # OUTPUT: Điều hướng đến chức năng tương ứng
+    choice = input("Mời bạn chọn chức năng (1-5): ")
 
-    if choice == '1':
+    choice = int(choice)
+
+    if choice == 1:
+
+        # INPUT: Danh sách sản phẩm trong giỏ hàng
+        # OUTPUT: Hiển thị chi tiết giỏ hàng và tổng tiền
         total = 0
         total_quantity = 0
+
         print("--- CHI TIẾT GIỎ HÀNG ---")
+
         print(f"{'STT':<5} | {'Mã SP':<8} | {'Tên sản phẩm':<25} | {'SL':<3} | {'Đơn giá':<10} | {'Thành tiền':<12}")
         print("------------------------------------------------------------------------")
 
-        for i, item in enumerate (cart_items, start=1):
+        for i, item in enumerate(cart_items, start=1):
+
             product_id = item[0]
             product_name = item[1]
             quantity = item[2]
             price = item[3]
 
             subtotal = quantity * price
+
             total += subtotal
             total_quantity += quantity
 
@@ -37,47 +48,94 @@ while True:
 
         print(f"Tổng số lượng sản phẩm trong giỏ: {total_quantity}")
         print(f"TỔNG TIỀN THANH TOÁN: {total:,} đ")
-    elif choice == '2':
+
+    elif choice == 2:
+
+        # INPUT: Mã sản phẩm người dùng nhập
+        # OUTPUT: Cộng dồn số lượng hoặc thêm sản phẩm mới
         updated = False
 
         product_id = input("Nhập mã sản phẩm: ")
 
         for item in cart_items:
+
             if product_id == item[0]:
+
                 print(f"Đang cộng dồn số lượng sản phẩm {product_id}")
+
+                # INPUT: Số lượng muốn cộng thêm
+                # OUTPUT: Cập nhật số lượng sản phẩm
                 quantity = int(input("Nhập số lượng: "))
-                item[2] += quantity  
+
+                item[2] += quantity
+
                 updated = True
+
                 print(f"Cộng dồn sản phẩm {product_id} thành công")
+
                 break
+
         else:
+
+            # INPUT: Thông tin sản phẩm mới
+            # OUTPUT: Thêm sản phẩm mới vào giỏ hàng
             product_name = input("Nhập tên sản phẩm: ")
+
             quantity = int(input("Nhập số lượng: "))
+
             price = int(input("Nhập đơn giá: "))
 
         if not updated:
+
             cart_items.append([product_id, product_name, quantity, price])
+
             print("Thêm sản phẩm thành công!")
-    elif choice == '3':
+
+    elif choice == 3:
+
+        # INPUT: Mã sản phẩm cần cập nhật
+        # OUTPUT: Thay đổi số lượng sản phẩm
         product_id = input("Nhập mã sản phẩm muốn thay đổi: ")
 
         for item in cart_items:
+
             if product_id == item[0]:
+
+                # INPUT: Số lượng mới
+                # OUTPUT: Cập nhật lại số lượng sản phẩm
                 new_quantity = int(input("Nhập số lượng mới cần thay đổi: "))
+
                 item[2] = new_quantity
+
+                print("Cập nhật số lượng thành công!")
+
                 break
+
         else:
             print(f"Không tìm thấy mã {product_id}")
-    elif choice == '4':
+
+    elif choice == 4:
+
+        # INPUT: Mã sản phẩm cần xóa
+        # OUTPUT: Xóa sản phẩm khỏi giỏ hàng
         product_id = input("Nhập mã sản phẩm muốn xóa: ")
 
         for item in cart_items:
+
             if product_id == item[0]:
+
                 cart_items.remove(item)
+
                 print(f"Đã xóa sản phẩm có mã {product_id} khỏi giỏ hàng.")
+
                 break
+
         else:
             print(f"Không tìm thấy mã {product_id} trong giỏ hàng.")
-    else: 
+
+    else:
+
+        # OUTPUT: Thoát chương trình
         print("Thoát chương trình!")
+
         break
